@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register student · Smart Attendance</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="container py-5 form-page">
+  <a class="back-link" href="{{ url_for('index') }}">← Dashboard</a>
+  <div class="form-heading"><p class="eyebrow mb-1">NEW STUDENT</p><h1>Register student</h1><p class="sub">Save the student details and a clear face photo for attendance matching.</p></div>
+  {% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div class="alert alert-{{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+  <form class="panel form-panel" method="post" enctype="multipart/form-data" data-camera-widget>
+    <label class="form-label" for="full_name">Full name</label>
+    <input class="form-control mb-3" id="full_name" name="full_name" maxlength="120" value="{{ full_name }}" autocomplete="name" required>
+    <label class="form-label" for="student_code">Student code</label>
+    <input class="form-control mb-3" id="student_code" name="student_code" value="{{ student_code }}" placeholder="BWU/BTA/23/357" pattern="[A-Za-z0-9]+(/[A-Za-z0-9]+){2,4}" required>
+    <label class="form-label" for="image">Profile photo</label>
+    <p class="form-hint">Upload a JPG or PNG with one face, or take a photo. Use good lighting and face the camera.</p>
+    <input class="form-control" id="image" name="image" type="file" accept="image/jpeg,image/png">
+    <input type="hidden" name="image_data" data-image-data>
+    <div class="camera-controls">
+      <button class="btn btn-outline-dark" type="button" data-start-camera>Use camera</button>
+      <button class="btn btn-outline-success" type="button" data-capture disabled>Take photo</button>
+      <span class="camera-status" data-camera-status></span>
+    </div>
+    <video class="camera-video d-none" data-video autoplay playsinline></video>
+    <canvas class="d-none" data-canvas></canvas>
+    <img class="photo-preview d-none" data-preview alt="Selected student photo preview">
+    <div class="camera-error" data-camera-error role="alert"></div>
+    <button class="btn btn-success mt-4" type="submit">Register student</button>
+  </form>
+  <p class="privacy-note">The profile photo and face encoding are stored locally for recognition. Only one photo is saved per student.</p>
+</main>
+<script src="{{ url_for('static', filename='camera.js') }}"></script>
+</body></html>

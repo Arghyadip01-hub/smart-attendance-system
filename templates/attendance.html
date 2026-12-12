@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Take attendance · Smart Attendance</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="container py-5 form-page">
+  <a class="back-link" href="{{ url_for('index') }}">← Dashboard</a>
+  <div class="form-heading"><p class="eyebrow mb-1">FACE VERIFICATION</p><h1>Take attendance</h1><p class="sub">Enter your registered name, then upload a current photo or take one with your camera.</p></div>
+  {% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div class="alert alert-{{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+  <form class="panel form-panel" method="post" enctype="multipart/form-data" data-camera-widget>
+    <label class="form-label" for="full_name">Full name</label>
+    <input class="form-control mb-3" id="full_name" name="full_name" maxlength="120" value="{{ full_name }}" autocomplete="name" required>
+    <label class="form-label" for="image">Attendance photo</label>
+    <p class="form-hint">Your face must match the saved registration photo. A successful match marks you Present once per day.</p>
+    <input class="form-control" id="image" name="image" type="file" accept="image/jpeg,image/png">
+    <input type="hidden" name="image_data" data-image-data>
+    <div class="camera-controls">
+      <button class="btn btn-outline-dark" type="button" data-start-camera>Use camera</button>
+      <button class="btn btn-outline-success" type="button" data-capture disabled>Take photo</button>
+      <span class="camera-status" data-camera-status></span>
+    </div>
+    <video class="camera-video d-none" data-video autoplay playsinline></video>
+    <canvas class="d-none" data-canvas></canvas>
+    <img class="photo-preview d-none" data-preview alt="Attendance photo preview">
+    <div class="camera-error" data-camera-error role="alert"></div>
+    <button class="btn btn-success mt-4" type="submit">Verify and mark present</button>
+  </form>
+  <p class="privacy-note">A failed face check does not create a Present record. Students without a successful match appear as Absent after 23:59 local time.</p>
+</main>
+<script src="{{ url_for('static', filename='camera.js') }}"></script>
+</body></html>

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+database/*.db
+encodings/*.pickle
+encodings/*.tmp
+dataset/*
+!dataset/.gitkeep
+attendance_reports/*.csv
+!attendance_reports/.gitkeep
+student_images/*
+!student_images/.gitkeep
