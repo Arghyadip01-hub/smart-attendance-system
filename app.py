@@ -44,6 +44,7 @@ STUDENT_IMAGES_DIR = ROOT / "student_images"
 ATTENDANCE_CUTOFF = time(23, 59)
 STUDENT_CODE_PATTERN = re.compile(r"^[A-Z0-9]+(?:/[A-Z0-9]+){2,4}$")
 MAX_IMAGE_BYTES = 7 * 1024 * 1024
+init_db()
 
 
 def _read_submitted_image() -> tuple[bytes, str]:
