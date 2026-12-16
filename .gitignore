@@ -10,3 +10,5 @@ attendance_reports/*.csv
 !attendance_reports/.gitkeep
 student_images/*
 !student_images/.gitkeep
+
+.vercel
